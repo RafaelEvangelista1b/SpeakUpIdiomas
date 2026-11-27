@@ -15,17 +15,15 @@ npm run dev
 
 Abra o endereço informado pelo Vite. A tela informa que as notificações nativas são testadas no Android.
 
-## Android
+## APK pelo GitHub Actions
 
-Instale o Android Studio 2025.2.1 ou superior com o SDK Android 36. Depois de instalar as dependências, execute:
+Depois de publicar o projeto no GitHub, cada push para a branch `main` executa o workflow **Gerar APK Android**. Você também pode iniciá-lo pela aba **Actions**, em **Gerar APK Android → Run workflow**.
 
-```bash
-npm run build
-npx cap sync android
-npx cap open android
-```
+1. Abra a execução concluída na aba **Actions**.
+2. Na seção **Artifacts**, baixe **speakup-idiomas-debug**.
+3. Extraia o ZIP e abra `app-debug.apk` no aparelho Android para instalar. Se solicitado, permita a instalação de apps pela origem usada para abrir o APK.
 
-No Android Studio, selecione um emulador ou aparelho com depuração USB e clique em **Run**. Repita o build e a sincronização depois de mudar a interface.
+O APK é assinado com uma chave de depuração e serve para os testes da atividade.
 
 ## Teste das notificações
 
