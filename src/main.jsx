@@ -85,7 +85,6 @@ function App() {
             title: 'Seu inglês está esperando! 🇬🇧',
             body: 'Reserve alguns minutos para praticar inglês hoje.',
             schedule: { at: new Date(Date.now() + delay * 1000) },
-            isExactNotification: false,
           }
         : {
             title: 'SpeakUp — Hora de praticar!',
@@ -93,7 +92,7 @@ function App() {
           }
 
       await LocalNotifications.schedule({
-        notifications: [{ ...notification, id: nextNotificationId() }],
+        notifications: [{ ...notification, id: nextNotificationId(), isExactNotification: false }],
       })
 
       return delay
