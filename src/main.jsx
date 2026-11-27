@@ -21,10 +21,14 @@ function nextNotificationId() {
 
 async function cancelReminders() {
   const { notifications } = await LocalNotifications.getPending()
-  if (!notifications.length) return 'Nenhum lembrete agendado.'
-  await LocalNotifications.cancel({
-    notifications: notifications.map(({ id }) => ({ id })),
-  })
+  const { notifications: delivered } = await LocalNotifications.getDeliveredNotifications()
+  const deliveredIds = new Set(delivered.map(({ id }) => id))
+  const reminders = notifications
+    .filter(({ id, schedule }) => schedule && !deliveredIds.has(id))
+    .map(({ id }) => ({ id }))
+
+  if (!reminders.length) return 'Nenhum lembrete agendado.'
+  await LocalNotifications.cancel({ notifications: reminders })
   return 'Lembretes cancelados.'
 }
 
